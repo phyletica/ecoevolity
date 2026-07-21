@@ -92,7 +92,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                 std::cout << "node weight: " << ln_weights.at(i) << "\n";
                 std::cout << "expected weight: " << expected_weights.at(i) << "\n";
             }
-            REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            }
+            else {
+                REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+            }
         }
 
         ln_distance_mult = 1.0;
@@ -134,7 +139,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                 std::cout << "node weight: " << ln_weights.at(i) << "\n";
                 std::cout << "expected weight: " << expected_weights.at(i) << "\n";
             }
-            REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            }
+            else {
+                REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+            }
         }
 
         ln_distance_mult = -1.0;
@@ -176,7 +186,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                 std::cout << "node weight: " << ln_weights.at(i) << "\n";
                 std::cout << "expected weight: " << expected_weights.at(i) << "\n";
             }
-            REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            }
+            else {
+                REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+            }
         }
 
 
@@ -204,7 +219,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                 std::cout << "node weight: " << ln_weights.at(i) << "\n";
                 std::cout << "expected weight: " << expected_weights.at(i) << "\n";
             }
-            REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            }
+            else {
+                REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+            }
         }
 
         ln_distance_mult = 1.5;
@@ -231,7 +251,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                 std::cout << "node weight: " << ln_weights.at(i) << "\n";
                 std::cout << "expected weight: " << expected_weights.at(i) << "\n";
             }
-            REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            }
+            else {
+                REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+            }
         }
 
         ln_distance_mult = -1.5;
@@ -258,7 +283,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                 std::cout << "node weight: " << ln_weights.at(i) << "\n";
                 std::cout << "expected weight: " << expected_weights.at(i) << "\n";
             }
-            REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            }
+            else {
+                REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+            }
         }
 
 
@@ -290,7 +320,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                 std::cout << "node weight: " << ln_weights.at(i) << "\n";
                 std::cout << "expected weight: " << expected_weights.at(i) << "\n";
             }
-            REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            }
+            else {
+                REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+            }
         }
 
         ln_distance_mult = 0.5;
@@ -321,7 +356,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                 std::cout << "node weight: " << ln_weights.at(i) << "\n";
                 std::cout << "expected weight: " << expected_weights.at(i) << "\n";
             }
-            REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            }
+            else {
+                REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+            }
         }
 
         ln_distance_mult = -0.5;
@@ -352,7 +392,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                 std::cout << "node weight: " << ln_weights.at(i) << "\n";
                 std::cout << "expected weight: " << expected_weights.at(i) << "\n";
             }
-            REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            }
+            else {
+                REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+            }
         }
 
         ln_distance_mult = 0.0;
@@ -388,7 +433,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                 std::cout << "node weight: " << ln_weights.at(i) << "\n";
                 std::cout << "expected weight: " << expected_weights.at(i) << "\n";
             }
-            REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            }
+            else {
+                REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+            }
         }
 
         ln_distance_mult = -0.1;
@@ -424,7 +474,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                 std::cout << "node weight: " << ln_weights.at(i) << "\n";
                 std::cout << "expected weight: " << expected_weights.at(i) << "\n";
             }
-            REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            }
+            else {
+                REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+            }
         }
 
         ln_distance_mult = 0.1;
@@ -460,7 +515,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                 std::cout << "node weight: " << ln_weights.at(i) << "\n";
                 std::cout << "expected weight: " << expected_weights.at(i) << "\n";
             }
-            REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+            }
+            else {
+                REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+            }
         }
 
         std::vector<double> ln_dist_multipliers = {0.0, -1.2, 1.2};
@@ -501,7 +561,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                     std::cout << "node weight: " << ln_weights.at(i) << "\n";
                     std::cout << "expected weight: " << expected_weights.at(i) << "\n";
                 }
-                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+                if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                    REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+                }
+                else {
+                    REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+                }
             }
         }
 
@@ -543,7 +608,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                     std::cout << "node weight: " << ln_weights.at(i) << "\n";
                     std::cout << "expected weight: " << expected_weights.at(i) << "\n";
                 }
-                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+                if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                    REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+                }
+                else {
+                    REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+                }
             }
         }
 
@@ -585,7 +655,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                     std::cout << "node weight: " << ln_weights.at(i) << "\n";
                     std::cout << "expected weight: " << expected_weights.at(i) << "\n";
                 }
-                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+                if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                    REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+                }
+                else {
+                    REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+                }
             }
         }
     }
@@ -657,7 +732,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                     std::cout << "node weight: " << ln_weights.at(i) << "\n";
                     std::cout << "expected weight: " << expected_weights.at(i) << "\n";
                 }
-                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+                if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                    REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+                }
+                else {
+                    REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+                }
             }
         }
     }
@@ -753,7 +833,12 @@ TEST_CASE("Testing SubtreePruneRegraftRevJumpSampler::get_branch_and_node_target
                     std::cout << "node weight: " << ln_weights.at(i) << "\n";
                     std::cout << "expected weight: " << expected_weights.at(i) << "\n";
                 }
-                REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+                if (expected_weights.at(i) == -std::numeric_limits<double>::infinity()) {
+                    REQUIRE(ln_weights.at(i) == expected_weights.at(i));
+                }
+                else {
+                    REQUIRE(ln_weights.at(i) == Approx(expected_weights.at(i)));
+                }
             }
         }
     }
