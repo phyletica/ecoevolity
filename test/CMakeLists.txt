@@ -35,6 +35,8 @@ else()
         "${TEST_DIR}/test_ecoevolity_cli.cpp"
         "${TEST_DIR}/test_simcoevolity_cli.cpp"
         "${TEST_DIR}/test_wtheta_cli.cpp"
+        "${TEST_DIR}/test_node.cpp"
+        "${TEST_DIR}/test_general_tree_operator_schedule.cpp"
         )
 endif()
 
