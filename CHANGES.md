@@ -1,6 +1,14 @@
 Next Release
 ============
 
+Breaking changes
+----------------
+
+-   Adding SubtreePruneRegraftRevJumpSampler move to ``phycoeval``.
+    The move is now included in ``phycoeval`` analyses by default, so the
+    results from previous versions will not be identical to this and future
+    versions unless these moves are explicitly turned off in the config file.
+
 Changes
 -------
 
