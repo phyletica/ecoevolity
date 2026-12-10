@@ -226,3 +226,18 @@ TEST_CASE("Testing parse_map", "[string_util]") {
         REQUIRE(returned_map == expected_map);
     }
 }
+
+TEST_CASE("Testing center", "[string_util]") {
+    SECTION("Testing text narrower than the page is indented") {
+        REQUIRE(string_util::center("abcd", 10) == "   abcd");
+        REQUIRE(string_util::center("abcde", 10) == "  abcde");
+    }
+    SECTION("Testing text as wide as the page is returned unchanged") {
+        REQUIRE(string_util::center("abcdefghij", 10) == "abcdefghij");
+    }
+    SECTION("Testing text wider than the page is returned unchanged") {
+        REQUIRE(string_util::center("abcdefghijk", 10) == "abcdefghijk");
+        const std::string long_text(100, 'x');
+        REQUIRE(string_util::center(long_text) == long_text);
+    }
+}
