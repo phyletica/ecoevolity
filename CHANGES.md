@@ -16,6 +16,14 @@ Changes
     for all populations specified in a config file for ``phycoeval`` or
     ``ecoevolity``.
 
+-   Fixing bug that caused every tool to crash at startup when the version
+    line of the splash banner was wider than the banner (e.g., when built from
+    a git branch with a long name).
+
+-   Fixing copy assignment of ``BiallelicPatternProbabilityMatrix``, which did
+    not copy the probability of missing data. No results were affected; the
+    value is not used by the likelihood calculations.
+
 
 Version 1.1.2
 =============

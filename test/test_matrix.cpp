@@ -176,6 +176,22 @@ TEST_CASE("Testing copy operator of BiallelicPatternProbabilityMatrix",
         REQUIRE_THROWS_AS(m2.get_pattern_probability(3, 0), std::out_of_range &);
         REQUIRE_THROWS_AS(m2.set_pattern_probability(3, 0, 1.0), std::out_of_range &);
     }
+
+    SECTION("Testing copy operator with missing data") {
+        BiallelicPatternProbabilityMatrix missing(0, 0);
+        BiallelicPatternProbabilityMatrix two(2, 1);
+        BiallelicPatternProbabilityMatrix m(3, std::vector<double>(9, 0.25));
+
+        m = missing;
+        REQUIRE(m.get_allele_count() == 0);
+        REQUIRE(m.get_pattern_prob_matrix().empty());
+        REQUIRE(m.get_pattern_probability(0, 0) == 1.0);
+
+        m = two;
+        REQUIRE(m.get_allele_count() == 2);
+        REQUIRE(m.get_pattern_prob_matrix() == two.get_pattern_prob_matrix());
+        REQUIRE(m.get_pattern_probability(0, 0) == 0.0);
+    }
 }
 
 TEST_CASE("Testing clone method of BiallelicPatternProbabilityMatrix",

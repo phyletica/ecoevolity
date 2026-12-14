@@ -54,6 +54,7 @@ class BiallelicPatternProbabilityMatrix {
         // ~AlleleProbabilityMatrix();
         //
         BiallelicPatternProbabilityMatrix& operator=(const BiallelicPatternProbabilityMatrix& m) {
+            this->prob_missing_ = m.prob_missing_;
             this->allele_count_ = m.allele_count_;
             this->pattern_prob_matrix_ = m.pattern_prob_matrix_;
             return * this;
