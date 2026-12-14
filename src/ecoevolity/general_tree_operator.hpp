@@ -2885,11 +2885,14 @@ class SubtreePruneRegraftRevJumpSampler : public GeneralTreeOperatorInterface<Tr
         }
 
         virtual void set_coercable_parameter_value(double value) {
+            ECOEVOLITY_ASSERT(value > 0.0);
             this->ln_distance_multiplier_ = std::log(value);
         }
 
+        // A multiplier of 1 (ln_distance_multiplier_ of 0): every distance
+        // weighted the same, as by the default schedule's first operator
         double get_default_coercable_parameter_value() const {
-            return 0.0;
+            return 1.0;
         }
 
         void optimize(double log_alpha) {
